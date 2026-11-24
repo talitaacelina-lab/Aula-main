@@ -2,14 +2,14 @@ import './DetProduto.css'
 // import jacquin from '../../assets/img/icon_jacquin.png'
 import { Link, useParams } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import type { Produtos } from '../../types/Produto'
+import type { Produto } from '../../types/Produto'
 // import imgProdutos from '../../assets/img/produtos/opera_eternelle.png'
 import produtoService from '../../services/produtoService'
 
 function DetProduto(){
   const { id } = useParams();
   const produtoId = Number(id);
-  const [produto, setProduto] = useState<Produtos | null>(null);
+  const [produto, setProduto] = useState<Produto | null>(null);
   const [erro, setErro] = useState("");
 
 

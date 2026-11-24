@@ -2,7 +2,7 @@ import './listaProdutos.css'
 import imgProduto from '../../assets/img/produtos/le_grand_chocolat.png'
 import Card from '../../components/card/Card';
 import { useEffect, useState } from 'react';
-import type { Produtos } from '../../types/Produto';
+import type { Produto } from '../../types/Produto';
 import produtoService from '../../services/produtoService';
 import { useSearchParams } from 'react-router-dom';
 
@@ -10,7 +10,7 @@ import { useSearchParams } from 'react-router-dom';
 
 
 function ListaProdutos() {
-  const[produtos, setProdutos] = useState<Produtos[]>([]);
+  const[produtos, setProdutos] = useState<Produto[]>([]);
   const [erro, setErro] = useState('');
   const [carregando, setCarregando] = useState(true);
   const [parametros] = useSearchParams();
@@ -32,7 +32,6 @@ const visiveis = produtos.filter(produto =>
   (!categoria || produto.categoriaIds.includes(categoria)) &&
   (!busca || `${produto.nome} ${produto.descricaoCurta}`.toLocaleLowerCase('pt-BR').includes(busca))
 )
-
 
     return (
         <>
